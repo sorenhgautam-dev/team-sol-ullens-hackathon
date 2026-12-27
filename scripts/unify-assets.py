@@ -28,7 +28,6 @@ FAMILIES = {
     'secondary': ['sand', 'line', 'card2', 'card'],
     'primary': ['tealDark', 'teal', 'teal', 'tealLight'],
     'danger': ['redDark', 'red', 'red', 'redLight'],
-    'attn': ['amberDark', 'amber', 'amber', 'amberLight'],
 }
 
 UI = {
@@ -36,12 +35,8 @@ UI = {
     'panel': ('kenney-pixel-ui/ancient-tan.png', 'panel', 3, 3, 4, 3),
     'inset': ('kenney-pixel-ui/ancient-tan_pressed.png', 'inset', 3, 3, 3, 3),
     'btn-secondary': ('kenney-pixel-ui/ancient-tan.png', 'secondary', 3, 3, 4, 3),
-    'btn-secondary-pressed': ('kenney-pixel-ui/ancient-tan_pressed.png', 'secondary', 3, 3, 3, 3),
     'btn-primary': ('kenney-pixel-ui/colored-green.png', 'primary', 3, 3, 5, 3),
-    'btn-primary-pressed': ('kenney-pixel-ui/colored-green_pressed.png', 'primary', 3, 3, 3, 3),
     'btn-danger': ('kenney-pixel-ui/colored-red.png', 'danger', 3, 3, 5, 3),
-    'btn-danger-pressed': ('kenney-pixel-ui/colored-red_pressed.png', 'danger', 3, 3, 3, 3),
-    'btn-attn': ('kenney-pixel-ui/colored-yellow.png', 'attn', 3, 3, 5, 3),
 }
 MID = 2  # stretchable middle, in art pixels
 

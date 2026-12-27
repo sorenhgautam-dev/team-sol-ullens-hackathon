@@ -18,18 +18,9 @@
   --card-2: #e4d2ac;
   --ink: #2b1d10;
   --ink-rgb: 43 29 16;
-  --cream: #e9d8b4;
   --shell: #241c14;
-  --frame: #fbf4e2;
   --frame-dark: #2b1d10;
-  /* Semantic colours (also used by SVG/canvas art) */
-  --action: #18665f;
-  --good: #18665f;
-  --bad: #b23a30;
-  --attn: #e0a93b;
-  --attn-ink: #8a5300;
   --ink-soft: #6b5536;
-  --ink-strong: #2b1d10;
   color-scheme: light;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -111,7 +102,7 @@ canvas,
   /*
    * Panels and buttons are nine-slices recoloured from Kenney's Pixel UI Pack (CC0) by
    * scripts/unify-assets.py: one palette, one ink outline, drawn at exactly 2x.
-   * Slice insets come from src/assets/pixel/ui/slices.ts (art pixels); widths are 2x those.
+   * Slice insets are the ones in that script plus the 1 px outline; border widths are 2x those.
    */
   .pixel-frame,
   .pixel-frame-soft {
@@ -150,10 +141,6 @@ canvas,
     border-width: 8px 8px 12px 8px;
     border-image: url('./assets/pixel/ui/btn-danger.png') 4 4 6 4 fill / 8px 8px 12px 8px stretch;
   }
-  .pixel-btn-attn {
-    border-width: 8px 8px 12px 8px;
-    border-image: url('./assets/pixel/ui/btn-attn.png') 4 4 6 4 fill / 8px 8px 12px 8px stretch;
-  }
   .pixel-btn:active:not(:disabled) {
     transform: translateY(2px);
     filter: brightness(0.94);
@@ -162,15 +149,6 @@ canvas,
     @apply w-full border-0 bg-paper px-2 py-1.5 text-sm font-normal text-ink;
     border-radius: 0;
     box-shadow: inset 0 0 0 2px var(--frame-dark);
-  }
-  .pixel-meter {
-    border-radius: 0 !important;
-    background: var(--frame-dark);
-    box-shadow: 0 0 0 2px var(--card-2);
-  }
-  .pixel-meter > * {
-    border-radius: 0 !important;
-    background-image: repeating-linear-gradient(90deg, transparent 0 6px, rgba(0, 0, 0, 0.25) 6px 8px);
   }
   .scanlines::after {
     content: '';
@@ -188,87 +166,11 @@ canvas,
 .rounded-3xl,
 .rounded-xl,
 .rounded-lg,
-.rounded-full,
-.rounded-t-\[28px\],
-.rounded-tl-md {
+.rounded-full {
   border-radius: 0 !important;
 }
 
-/* Idle motion: transform and opacity only. */
-.spot {
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
-  transition: transform 0.15s steps(3);
-}
-.spot:active {
-  transform: scale(0.96);
-}
-.sway {
-  transform-box: fill-box;
-  transform-origin: 50% 0%;
-  animation: sway 4s steps(6) infinite alternate;
-}
-@keyframes sway {
-  from {
-    transform: translateX(-2px) rotate(-0.6deg);
-  }
-  to {
-    transform: translateX(2px) rotate(0.6deg);
-  }
-}
-.tail {
-  transform-box: fill-box;
-  transform-origin: 20% 80%;
-  animation: tail 1.8s steps(4) infinite;
-}
-@keyframes tail {
-  0%,
-  70%,
-  100% {
-    transform: rotate(0deg);
-  }
-  80% {
-    transform: rotate(-6deg);
-  }
-  90% {
-    transform: rotate(6deg);
-  }
-}
-.smoke {
-  animation: smoke 4s steps(8) infinite;
-}
-@keyframes smoke {
-  from {
-    transform: translateY(0);
-    opacity: 0.8;
-  }
-  to {
-    transform: translateY(-16px);
-    opacity: 0;
-  }
-}
-.twinkle {
-  animation: twinkle 2.4s steps(2) infinite alternate;
-}
-@keyframes twinkle {
-  from {
-    opacity: 0.5;
-  }
-  to {
-    opacity: 1;
-  }
-}
-.danger-pulse {
-  animation: dangerPulse 1.6s steps(4) infinite alternate;
-}
-@keyframes dangerPulse {
-  from {
-    opacity: 0.1;
-  }
-  to {
-    opacity: 0.3;
-  }
-}
+/* The red badge on the phone button. */
 .blink {
   animation: blink 1s steps(2) infinite;
 }
@@ -276,24 +178,6 @@ canvas,
   50% {
     opacity: 0;
   }
-}
-.shake {
-  animation: shake 0.3s steps(6);
-}
-@keyframes shake {
-  0% { transform: translate(0, 0); }
-  20% { transform: translate(-4px, 2px); }
-  40% { transform: translate(4px, -2px); }
-  60% { transform: translate(-3px, -1px); }
-  80% { transform: translate(3px, 1px); }
-  100% { transform: translate(0, 0); }
-}
-.flash-white {
-  animation: flashWhite 0.18s steps(2);
-}
-@keyframes flashWhite {
-  0%, 100% { filter: none; }
-  50% { filter: brightness(10) saturate(0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -303,8 +187,5 @@ canvas,
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-  }
-  .danger-pulse {
-    opacity: 0.15;
   }
 }
