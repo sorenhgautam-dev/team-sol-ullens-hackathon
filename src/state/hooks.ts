@@ -1,4 +1,3 @@
-/** Shared React hooks. */
 import { useEffect, useState } from 'react'
 import { useGame } from './gameStore'
 

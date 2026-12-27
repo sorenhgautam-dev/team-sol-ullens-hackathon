@@ -1,4 +1,4 @@
-/** Install prompt handling for the PWA ("an actual app you can download"). */
+/** Install prompt handling: the game can be installed like an app. */
 import { create } from 'zustand'
 
 interface BeforeInstallPromptEvent extends Event {

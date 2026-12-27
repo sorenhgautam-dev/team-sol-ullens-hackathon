@@ -7,6 +7,7 @@
  * the balance carries over, so what you keep adds up.
  */
 import { subRng } from './rng'
+
 /** The accounts of a payday's double-entry ledger. */
 export type Account = 'Wallet' | 'Income' | 'Expenses' | 'ScamLoss' | 'Bills'
 
@@ -41,7 +42,7 @@ export interface EncounterDef {
   via?: 'phone'
   /** Building on the town map. */
   building: 'bank' | 'market' | 'post' | 'job' | 'invest' | 'home' | 'cafe' | 'tech' | 'gov' | 'rental' | 'shop' | 'pharmacy' | 'bakery' | 'school'
-  /** Existing scammer art revealed after the decision. */
+  /** Which scammer the reveal scene unmasks after the decision. */
   scammer: string
   channel: 'call' | 'text' | 'chat' | 'payment'
   thoughtKey: string
@@ -53,7 +54,7 @@ export interface EncounterDef {
   /** How the payment screen looks: a request to approve, a "payment successful" screenshot, or a card form. */
   payStyle?: 'request' | 'screenshot' | 'form' | 'received'
   timerSeconds: number
-  /** Money mentioned in the messages, in US dollars (shown through the currency helper). */
+  /** Money mentioned in the messages, in the player's currency. */
   amounts: Record<string, number>
   choices: [ChoiceDef, ChoiceDef, ChoiceDef]
   rule: { whyKey: string; ruleKey: string; lessonKey: string }

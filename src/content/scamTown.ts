@@ -97,7 +97,7 @@ export const REAL_SPECS: EncounterSpec[] = [
   R('extra_school', 'school', 2, { fee: 0.03, late: 0.05 }, { cost: 'fee', refuseCost: 'late' }),
 ]
 
-/** How often each building is real on a payday (the rest are scams). A real bank branch is a safe place. */
+/** The odds of a building being real, before the limits below; 0.3 for the ones not listed. */
 const REAL_ODDS: Partial<Record<EncounterDef['building'], number>> = { bank: 0.5, post: 0.5 }
 /** Real interactions per payday: at least one to spot, never more than two, so scams are most of it. */
 const MIN_REAL = 1
@@ -107,8 +107,8 @@ export const DEMO_MIX: Record<EncounterDef['building'], 'real' | 'scam'> = { ban
 
 /**
  * Each payday the seed decides, building by building, whether what happens there is real or
- * a scam (scams are most of it: bank and post office about half real, the rest about 30%). The same building can be
- * safe one payday and a trap the next.
+ * a scam: at least one real, at most two, the rest scams. The same building can be safe
+ * one payday and a trap the next.
  */
 export function mixRound(ids: string[], round: number, seed: number, demo: boolean): string[] {
   const buildingOf = (id: string) => ENCOUNTER_SPECS.find((x) => x.id === id)?.building
@@ -133,8 +133,8 @@ export function mixRound(ids: string[], round: number, seed: number, demo: boole
 
 /**
  * Each character's first payday: five everyday scams that fit their life, each teaching
- * its own rule. Always in building order (bank, market, post office, job centre, kiosk),
- * so the start cues come in the same order for everyone. Demo mode plays Sita's.
+ * its own rule. Listed in building order (bank, market, post office, job centre, kiosk);
+ * a normal run shuffles them, demo mode plays Sita's in this order.
  */
 export const FIRST_PAYDAY: Record<CharacterId, string[]> = {
   sita: ['bank', 'overpay', 'post', 'job', 'prize'],

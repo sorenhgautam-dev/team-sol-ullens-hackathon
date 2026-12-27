@@ -1,6 +1,6 @@
 /**
- * Results: what payday left you with, the Scam Immunity Score, the five rule cards,
- * and a Family Warning Card to share. Balance and score come from the engine.
+ * Results: what payday left you with, the Scam Immunity Score, the record of decisions,
+ * the rule cards and a Family Warning Card to share. Balance and score come from the engine.
  */
 import { useEffect, useMemo, useState } from 'react'
 import { motion } from 'framer-motion'
@@ -114,7 +114,7 @@ export function ResultsScreen() {
     <div className="h-full overflow-y-auto bg-paper px-4 pb-8 pt-[max(16px,env(safe-area-inset-top))] text-ink">
       <h1 className="text-center text-xl">{t('results2.title', { n: round })}</h1>
 
-      {/* The one main thing: your score. */}
+      {/* The score, and how each building went. */}
       <section className="pixel-frame mt-3 p-3 text-center">
         <div className="font-pixel text-[12px] uppercase text-ink/60">{t('results2.score')}</div>
         <div className={`font-pixel text-[64px] leading-none tabular-nums ${tierColor}`}>{shown}</div>
@@ -188,7 +188,7 @@ export function ResultsScreen() {
         ))}
       </div>
 
-      {/* Family Warning Card: the five rules, ready to share. */}
+      {/* Family Warning Card: the rules from the scams so far, ready to share. */}
       <section className="mt-5 p-3" style={{ background: '#fbf4e2', boxShadow: '0 0 0 3px #2b1d10, 6px 6px 0 3px #2b1d10' }}>
         <div className="flex items-center gap-2">
           <PxIcon name="shield" />

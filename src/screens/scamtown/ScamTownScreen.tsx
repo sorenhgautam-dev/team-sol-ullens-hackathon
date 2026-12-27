@@ -1,9 +1,8 @@
 /**
- * Scam Town: the character starts in town on payday. Scams start one at a time, in a
- * fixed order: only the current building shows its cue (a ringing phone, a shout, a
- * notification...) and an arrow. Walk there and face the trap inside; about two seconds
- * after the rule card, the next building's cue pops up. The HUD shows only who you are, your balance,
- * how many scams you have faced, and the phone. The balance comes from the ledger.
+ * Scam Town: the character starts in town on payday. Things happen one at a time, in the
+ * payday's order: only the current building shows its cue (a ringing phone, a shout, a
+ * notification...) and an arrow. Walk there and face it inside; about two seconds after
+ * the rule card, the next building's cue pops up. The balance comes from the ledger.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useGame } from '@/state/gameStore'
@@ -121,7 +120,7 @@ export function ScamTownScreen() {
   const doneCount = thisRound.filter((e) => done.has(e.id)).length
   const pendingReal = REAL_MESSAGES.find((m) => m.round === Math.min(round, 2) && doneCount >= m.after && !real[`${round}:${m.id}`]) ?? null
   const allDone = doneCount === thisRound.length
-  // One scam at a time, in the payday's fixed order.
+  // One at a time, in the payday's order.
   const current = useMemo(() => currentEncounter(thisRound, answers, round), [thisRound, answers, round])
   const [cue, setCue] = useState<ShownCue | null>(null)
   const cueRef = useRef<ShownCue | null>(null)
@@ -373,7 +372,7 @@ export function ScamTownScreen() {
 
   return (
     <div className="relative flex h-full flex-col overflow-hidden bg-[#2b1d10] text-ink">
-      {/* HUD: who, balance, scams faced, phone. Nothing else. */}
+      {/* HUD: who you are, your money, what is due, the budget helper and the phone. */}
       <header className="flex items-center gap-2 bg-paper px-3 pb-2 pt-[max(8px,env(safe-area-inset-top))]">
         <span className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden bg-card pixel-frame-soft" aria-hidden>
           <PixelPortrait id={characterId} size={44} />

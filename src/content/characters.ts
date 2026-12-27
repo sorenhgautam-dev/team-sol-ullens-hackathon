@@ -15,7 +15,6 @@ export interface Character {
   badgeKey: string
   freqKey: string
   focusKey: string
-  /** Sprite colours for the walking character. */
   /** How they look walking around town (src/ui/pixel/people.ts paints the pixel templates with it). */
   look: { shirt: string; trim: string; braid: boolean; style: 'short' | 'long' | 'cap' | 'bun'; top: 'shirt' | 'kurta'; hair: string; skin: string; pants: string }
   /** i18n keys for details the scammers "know" or use. */

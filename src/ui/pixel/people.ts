@@ -1,5 +1,5 @@
 /**
- * The people of Scam Town (the player and the townsfolk), drawn from the hand-made pixel
+ * The people of Scam Town (the player and the townsfolk), drawn from the pixel
  * templates in peopleArt.ts (scripts/build-people.py). Each person's look paints the
  * template: hair, skin, clothes and shoes get a light and a shadow tone, lit from the
  * top-left like the team's map, with soft brown outlines. Painted frames are cached.

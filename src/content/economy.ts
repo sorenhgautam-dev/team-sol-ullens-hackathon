@@ -43,8 +43,8 @@ export function paydayFor(currency: Currency, character: CharacterId): number {
 
 /**
  * What every payday has to cover before the next one: rent and food, as shares of that
- * character's own pay, about 80% as for many real households. That leaves under a fifth:
- * one scam can already leave you short, two always do.
+ * character's own pay, a little over 80% together. On the first payday one scam can already
+ * leave you short and two always do; money kept from earlier paydays helps later.
  */
 export const BILL_SHARES = { rent: 0.52, food: 0.3 }
 

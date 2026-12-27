@@ -18,7 +18,7 @@ MAP = ROOT / 'public/sprites/town-map.png'
 OUT = ROOT / 'src/walk/collision.ts'
 C = 4
 
-# Hand corrections in map pixels: (x, y, w, h).
+# Corrections in map pixels: (x, y, w, h).
 OPEN = [
     (180, 172, 32, 12),  # in front of the clock tower door
     (24, 280, 24, 12),   # bank steps
@@ -29,7 +29,7 @@ OPEN = [
 BLOCK = [
     (296, 0, 9, 537),    # the frame on the right edge of the artwork
     (4, 212, 56, 68),    # the bank's flat roof is light like a path; the steps below stay open
-    # Tree tops are the same green as the grass, so each canopy is blocked by hand.
+    # Tree tops are the same green as the grass, so each canopy is listed here.
     (190, 206, 28, 32),  # by the market
     (0, 288, 22, 36),    # west edge, by the bank
     (24, 298, 30, 34),

@@ -2,7 +2,6 @@
  * The reveal: after the player has decided, the sender is unmasked in a side-view pixel
  * scene. Safe: a shield and a VERIFY stamp, the scammer dissolves. Close call: the scammer
  * runs off (with coins if any were lost). Fell for it: the scammer grabs the coins and runs.
- * Restored and adapted from the earlier battle stage (hit-stop, shake, coin debris).
  */
 import { useEffect, useRef } from 'react'
 import type { Verdict } from '@/engine/scamTown'

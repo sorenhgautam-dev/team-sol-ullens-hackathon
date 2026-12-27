@@ -4,9 +4,8 @@ export type { StringKey }
 export type Params = Record<string, string | number>
 
 /**
- * Translate a key (English only). Param values that are themselves string keys
- * (e.g. a bill nameKey carried in a log line) are translated too, so engine log
- * lines stay text-free and the UI never hard-codes copy.
+ * Look up a text (English only) and fill in its {params}. A param value that is itself
+ * a string key is looked up too.
  */
 export function t(key: string, params?: Params): string {
   const template = en[key as StringKey] ?? key

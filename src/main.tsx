@@ -6,7 +6,7 @@ import './index.css'
 import { useGame } from './state/gameStore'
 import { useUpdate } from './state/pwa'
 
-// Exposed for demo scripting and QA automation (no network, no secrets).
+// For demo and test scripts: the app state, reachable from the browser console.
 ;(window as unknown as { scamTown: typeof useGame }).scamTown = useGame
 
 // Never reload in the middle of a payday: an update waits until the player chooses to apply it from the title screen.

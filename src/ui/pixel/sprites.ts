@@ -1,6 +1,6 @@
 /**
- * Procedural pixel placeholders (placeholder_sita, placeholder_scammer) and sprite-sheet drawing.
- * Team PNG sheets in public/sprites/ take over automatically when present (see useSpriteSheet).
+ * The small figures, street and stamps of the "who was it really?" scene, painted in code.
+ * They are placeholders until real art replaces them: see docs/SPRITES_NEEDED.md.
  */
 export type Ctx = CanvasRenderingContext2D
 
@@ -83,7 +83,7 @@ export function drawScammer(ctx: Ctx, x: number, y: number, frame: number, color
   ctx.restore()
 }
 
-/** Night street backdrop for the battle and life scenes (placeholder_street). */
+/** Night street behind the scene. */
 export function drawStreet(ctx: Ctx, w: number, h: number, frame: number) {
   px(ctx, 0, 0, w, h, '#1d1b3f')
   px(ctx, 0, 0, w, Math.floor(h * 0.55), '#2b2340')
@@ -107,7 +107,7 @@ export function drawStreet(ctx: Ctx, w: number, h: number, frame: number) {
   for (let x = 0; x < w; x += 12) px(ctx, x + ((frame >> 2) % 12), h - 8, 6, 1, '#4a4463')
 }
 
-/** Chunky pixel stamp text ("VERIFY", "BLOCKED") drawn with the pixel font. */
+/** Chunky stamp text ("VERIFY", "SCAMMED") in the pixel font. */
 export function drawStamp(ctx: Ctx, text: string, x: number, y: number, color: string, scale = 1) {
   ctx.save()
   ctx.translate(Math.round(x), Math.round(y))
