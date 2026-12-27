@@ -20,7 +20,6 @@ import { drawText } from '@/ui/pixel/text'
 import { drawCue, drawDoorArrow } from '@/ui/pixel/cues'
 import { drawPerson, PERSON_TOP, type PersonLook } from '@/ui/pixel/people'
 import { drawBirds, drawCloudShadows, drawFountainSparkle, drawTownsperson, townsfolk } from '@/ui/pixel/ambient'
-import { PIXEL_SCALE } from '@/ui/palette'
 import { Balance } from '@/ui/Balance'
 import { useCash } from '@/ui/useMoney'
 import { Button } from '@/ui/Button'
@@ -36,8 +35,8 @@ import { BudgetSheet } from './BudgetSheet'
 import { t } from '@/i18n'
 import { haptic, play, unlockAudio } from '@/audio/sfx'
 
-/** The town is drawn at 2x (not 3x) so the player sees more of the map around them. */
-const SCALE = PIXEL_SCALE.town
+/** The town is drawn at 2x (not 3x) so the player sees more of the map. Whole numbers only, so pixels stay square. */
+const SCALE = 2
 const STEP_MS = 1000 / 60
 /** Keep a camera coordinate inside the world; centre it when the view is wider than the world. */
 const inside = (v: number, max: number) => (max <= 0 ? max / 2 : Math.min(max, Math.max(0, v)))
