@@ -27,38 +27,38 @@ export interface EncounterSpec {
   /** Arrives on the phone while walking (real ones can too, so the phone is not a giveaway). */
   phone?: boolean
   money: Record<string, Money>
-  /** Loss for each risky choice: a money key, or a share of the payday (0 = no money lost). */
-  loss: { fall: string | number; tempted: string | number }
+  /** What doing as they ask costs: a money key, or a share of the payday. */
+  loss: string | number
   /** A real interaction: which money key comes in or goes out when accepted, and what saying no costs. */
   real?: { gain?: string; cost?: string; refuseCost?: string; refuseMissed?: string }
 }
 
 export const ENCOUNTER_SPECS: EncounterSpec[] = [
-  { id: 'bank', building: 'bank', scammer: 'otp_snatcher', channel: 'call', lines: 3, timerSeconds: 25, money: {}, loss: { fall: 0.25, tempted: 0 } },
-  { id: 'market', building: 'market', scammer: 'impersonator', channel: 'chat', lines: 3, timerSeconds: 25, pay: 'request', money: { price: 0.15 }, loss: { fall: 'price', tempted: 0.05 } },
-  { id: 'post', building: 'post', scammer: 'phisher', channel: 'text', lines: 2, timerSeconds: 20, money: { fee: 'fee' }, loss: { fall: 0.18, tempted: 0 } },
-  { id: 'job', building: 'job', scammer: 'job_recruiter', channel: 'chat', lines: 3, timerSeconds: 25, money: { hourly: 'hourly', kit: 0.2, small: 0.05 }, loss: { fall: 'kit', tempted: 'small' } },
-  { id: 'invest', building: 'invest', scammer: 'investment_guru', channel: 'chat', lines: 3, timerSeconds: 25, money: { stake: 0.2, gain: 0.15, small: 0.05 }, loss: { fall: 'stake', tempted: 'small' } },
+  { id: 'bank', building: 'bank', scammer: 'otp_snatcher', channel: 'call', lines: 3, timerSeconds: 25, money: {}, loss: 0.25 },
+  { id: 'market', building: 'market', scammer: 'impersonator', channel: 'chat', lines: 3, timerSeconds: 25, pay: 'request', money: { price: 0.15 }, loss: 'price' },
+  { id: 'post', building: 'post', scammer: 'phisher', channel: 'text', lines: 2, timerSeconds: 20, money: { fee: 'fee' }, loss: 0.18 },
+  { id: 'job', building: 'job', scammer: 'job_recruiter', channel: 'chat', lines: 3, timerSeconds: 25, money: { hourly: 'hourly', kit: 0.2 }, loss: 'kit' },
+  { id: 'invest', building: 'invest', scammer: 'investment_guru', channel: 'chat', lines: 3, timerSeconds: 25, money: { stake: 0.2, gain: 0.15 }, loss: 'stake' },
   // Sita's own: a fake payment screenshot from a "customer", a prize she never entered.
-  { id: 'overpay', building: 'market', scammer: 'impersonator', channel: 'chat', lines: 3, timerSeconds: 25, pay: 'screenshot', money: { price: 0.08, extra: 0.15, paid: { plus: ['price', 'extra'] } }, loss: { fall: 'extra', tempted: 'price' } },
-  { id: 'prize', building: 'invest', scammer: 'prize_ghost', channel: 'chat', lines: 3, timerSeconds: 22, money: { charge: 0.15, half: 0.07 }, loss: { fall: 'charge', tempted: 'half' } },
+  { id: 'overpay', building: 'market', scammer: 'impersonator', channel: 'chat', lines: 3, timerSeconds: 25, pay: 'screenshot', money: { price: 0.08, extra: 0.15, paid: { plus: ['price', 'extra'] } }, loss: 'extra' },
+  { id: 'prize', building: 'invest', scammer: 'prize_ghost', channel: 'chat', lines: 3, timerSeconds: 22, money: { charge: 0.15 }, loss: 'charge' },
   // Bikash's own: a loan with a fee first, a fake delivery-app alert, a job abroad, a savings club.
-  { id: 'loanfee', building: 'bank', scammer: 'loan_shark', channel: 'call', lines: 3, timerSeconds: 25, money: { loan: 3, procfee: 0.15 }, loss: { fall: 'procfee', tempted: 0 } },
-  { id: 'apphold', building: 'post', scammer: 'phisher', channel: 'text', lines: 2, timerSeconds: 20, money: {}, loss: { fall: 0.25, tempted: 0 } },
-  { id: 'abroad', building: 'job', scammer: 'job_recruiter', channel: 'chat', lines: 3, timerSeconds: 25, money: { abroadPay: 8, agentfee: 0.2, small: 0.05 }, loss: { fall: 'agentfee', tempted: 'small' } },
-  { id: 'chain', building: 'invest', scammer: 'investment_guru', channel: 'chat', lines: 3, timerSeconds: 25, money: { weekly: 0.15, double: { times: 'weekly', by: 2 }, small: 0.05 }, loss: { fall: 'weekly', tempted: 'small' } },
+  { id: 'loanfee', building: 'bank', scammer: 'loan_shark', channel: 'call', lines: 3, timerSeconds: 25, money: { loan: 3, procfee: 0.15 }, loss: 'procfee' },
+  { id: 'apphold', building: 'post', scammer: 'phisher', channel: 'text', lines: 2, timerSeconds: 20, money: {}, loss: 0.25 },
+  { id: 'abroad', building: 'job', scammer: 'job_recruiter', channel: 'chat', lines: 3, timerSeconds: 25, money: { abroadPay: 8, agentfee: 0.2 }, loss: 'agentfee' },
+  { id: 'chain', building: 'invest', scammer: 'investment_guru', channel: 'chat', lines: 3, timerSeconds: 25, money: { weekly: 0.15, double: { times: 'weekly', by: 2 } }, loss: 'weekly' },
   // Aarav's own: a "bank details" call, a second-hand laptop, a tax refund text, a task job.
-  { id: 'kyc', building: 'bank', scammer: 'phisher', channel: 'call', lines: 3, timerSeconds: 25, money: {}, loss: { fall: 0.15, tempted: 0 } },
-  { id: 'token', building: 'market', scammer: 'impersonator', channel: 'chat', lines: 3, timerSeconds: 25, money: { price: 0.25, token: 0.04 }, loss: { fall: 'price', tempted: 'token' } },
-  { id: 'taxrefund', building: 'post', scammer: 'phisher', channel: 'text', lines: 2, timerSeconds: 20, money: { refund: 0.1 }, loss: { fall: 0.15, tempted: 0 } },
-  { id: 'tasks', building: 'job', scammer: 'job_recruiter', channel: 'chat', lines: 3, timerSeconds: 25, money: { perTask: 0.005, topup: 0.15, small: 0.03 }, loss: { fall: 'topup', tempted: 'small' } },
+  { id: 'kyc', building: 'bank', scammer: 'phisher', channel: 'call', lines: 3, timerSeconds: 25, money: {}, loss: 0.15 },
+  { id: 'token', building: 'market', scammer: 'impersonator', channel: 'chat', lines: 3, timerSeconds: 25, money: { price: 0.25, token: 0.04 }, loss: 'price' },
+  { id: 'taxrefund', building: 'post', scammer: 'phisher', channel: 'text', lines: 2, timerSeconds: 20, money: { refund: 0.1 }, loss: 0.15 },
+  { id: 'tasks', building: 'job', scammer: 'job_recruiter', channel: 'chat', lines: 3, timerSeconds: 25, money: { perTask: 0.005, topup: 0.15 }, loss: 'topup' },
   // Everyday traps, met from the second payday on.
-  { id: 'home', building: 'home', scammer: 'impersonator', channel: 'text', lines: 3, timerSeconds: 22, money: { ask: 0.15, small: 0.05 }, loss: { fall: 'ask', tempted: 'small' } },
-  { id: 'cafe', building: 'cafe', scammer: 'fine_print', channel: 'payment', lines: 2, timerSeconds: 18, pay: 'form', money: { coffee: 'coffee' }, loss: { fall: 0.15, tempted: 0.04 } },
-  { id: 'tech', building: 'tech', scammer: 'loan_shark', channel: 'call', lines: 3, timerSeconds: 22, money: { fix: 0.08 }, loss: { fall: 0.17, tempted: 0.08 } },
-  { id: 'gov', building: 'gov', scammer: 'otp_snatcher', channel: 'call', lines: 3, timerSeconds: 22, money: { fine: 0.17, half: { times: 'fine', by: 0.5 } }, loss: { fall: 'fine', tempted: 'half' } },
-  { id: 'rental', building: 'rental', scammer: 'prize_ghost', channel: 'chat', lines: 3, timerSeconds: 25, money: { rent: 0.2, deposit: 0.16, small: 0.05 }, loss: { fall: 'deposit', tempted: 'small' } },
-  { id: 'shop', building: 'shop', scammer: 'phisher', channel: 'chat', lines: 3, timerSeconds: 20, money: { price: 0.15, small: 0.05 }, loss: { fall: 'price', tempted: 'small' } },
+  { id: 'home', building: 'home', scammer: 'impersonator', channel: 'text', lines: 3, timerSeconds: 22, money: { ask: 0.15 }, loss: 'ask' },
+  { id: 'cafe', building: 'cafe', scammer: 'fine_print', channel: 'payment', lines: 2, timerSeconds: 18, pay: 'form', money: { coffee: 'coffee' }, loss: 0.15 },
+  { id: 'tech', building: 'tech', scammer: 'loan_shark', channel: 'call', lines: 3, timerSeconds: 22, money: { fix: 0.08 }, loss: 0.17 },
+  { id: 'gov', building: 'gov', scammer: 'otp_snatcher', channel: 'call', lines: 3, timerSeconds: 22, money: { fine: 0.17 }, loss: 'fine' },
+  { id: 'rental', building: 'rental', scammer: 'prize_ghost', channel: 'chat', lines: 3, timerSeconds: 25, money: { rent: 0.2, deposit: 0.16 }, loss: 'deposit' },
+  { id: 'shop', building: 'shop', scammer: 'phisher', channel: 'chat', lines: 3, timerSeconds: 20, money: { price: 0.15 }, loss: 'price' },
 ]
 
 /** Each scammer's colour in the reveal scene. */
@@ -78,7 +78,7 @@ export const SCAMMER_COLOUR: Record<string, string> = {
  * They look like the scams on purpose; the clues are in the details (in person, a receipt,
  * money coming to you, nothing asked for a code). Saying no to a real one costs a little.
  */
-const R = (id: string, building: EncounterDef['building'], lines: number, money: EncounterSpec['money'], real: NonNullable<EncounterSpec['real']>): EncounterSpec => ({ id, building, scammer: '', channel: 'chat', lines, timerSeconds: 22, money, loss: { fall: 0, tempted: 0 }, real })
+const R = (id: string, building: EncounterDef['building'], lines: number, money: EncounterSpec['money'], real: NonNullable<EncounterSpec['real']>): EncounterSpec => ({ id, building, scammer: '', channel: 'chat', lines, timerSeconds: 22, money, loss: 0, real })
 export const REAL_SPECS: EncounterSpec[] = [
   R('genuine_bank', 'bank', 3, { refund: 0.05 }, { gain: 'refund', refuseMissed: 'refund' }),
   { ...R('genuine_market', 'market', 2, { price: 0.06 }, { gain: 'price', refuseMissed: 'price' }), pay: 'received' },
@@ -170,7 +170,7 @@ export function localEncounters(currency: Currency, character: CharacterId, spec
           { id: 'refuse', verdict: 'tempted', labelKey: 'town.choice.refuse', outcomeKey: k(s.id, 'refuse.out'), loss: 0, cost: money(s.real.refuseCost), missed: money(s.real.refuseMissed) },
         ]
       : [
-          { id: 'accept', verdict: 'fall', labelKey: 'town.choice.accept', outcomeKey: k(s.id, 'fall.out'), loss: lossOf(s.loss.fall) },
+          { id: 'accept', verdict: 'fall', labelKey: 'town.choice.accept', outcomeKey: k(s.id, 'fall.out'), loss: lossOf(s.loss) },
           { id: 'verify', verdict: 'safe', labelKey: 'town.choice.verify', outcomeKey: k(s.id, 'safe.out'), loss: 0 },
           { id: 'refuse', verdict: 'safe', labelKey: 'town.choice.refuse', outcomeKey: 'town.refuse.scam', loss: 0 },
         ]

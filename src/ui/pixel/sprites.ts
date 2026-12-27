@@ -9,7 +9,7 @@ export function px(ctx: Ctx, x: number, y: number, w: number, h: number, color: 
   ctx.fillRect(Math.round(x), Math.round(y), w, h)
 }
 
-export type SitaMood = 'idle' | 'worried' | 'happy' | 'phone'
+export type SitaMood = 'idle' | 'worried' | 'happy'
 
 /** 14×26 px character, feet at (x, y). frame 0..3 at ~8 fps. */
 export function drawSita(ctx: Ctx, x: number, y: number, frame: number, mood: SitaMood = 'idle') {
@@ -32,11 +32,7 @@ export function drawSita(ctx: Ctx, x: number, y: number, frame: number, mood: Si
   px(ctx, x + 12, top + 10, 1, 5, '#d9734e')
   px(ctx, x + 4, top + 10, 6, 1, '#f5c26b')
   // arms
-  if (mood === 'phone') {
-    px(ctx, x + 10, top + 10, 3, 2, '#c98a5a')
-    px(ctx, x + 11, top + 6, 3, 5, '#1e2a44')
-    px(ctx, x + 12, top + 7, 1, 3, '#6ec6ff')
-  } else if (mood === 'worried') {
+  if (mood === 'worried') {
     px(ctx, x, top + 9, 2, 3, '#c98a5a')
     px(ctx, x + 12, top + 9, 2, 3, '#c98a5a')
   } else {
@@ -49,14 +45,14 @@ export function drawSita(ctx: Ctx, x: number, y: number, frame: number, mood: Si
   px(ctx, x + 8, top + 24, 3, 2, '#1e1a1f')
 }
 
-export type ScammerState = 'idle' | 'taunt' | 'lunge' | 'hit' | 'flee' | 'dissolve'
+export type ScammerState = 'idle' | 'lunge' | 'hit' | 'flee' | 'dissolve'
 
 /** 16×28 px comic villain in the scammer's colour, feet at (x, y). alpha for dissolve. */
 export function drawScammer(ctx: Ctx, x: number, y: number, frame: number, color: string, state: ScammerState, alpha = 1) {
   ctx.save()
   ctx.globalAlpha = alpha
   const fidget = state === 'idle' ? (frame % 4 === 1 ? 1 : 0) : 0
-  const lean = state === 'taunt' ? -2 : state === 'lunge' ? -4 : state === 'hit' ? 3 : 0
+  const lean = state === 'lunge' ? -4 : state === 'hit' ? 3 : 0
   const top = y - 28
   const bx = x + fidget + lean
   const flash = state === 'hit' && frame % 2 === 0
@@ -69,7 +65,6 @@ export function drawScammer(ctx: Ctx, x: number, y: number, frame: number, color
   px(ctx, bx + 3, top + 5, 10, 7, flash ? '#ffffff' : '#2b2340')
   px(ctx, bx + 5, top + 7, 2, 2, flash ? '#ffffff' : '#ff4d6d')
   px(ctx, bx + 9, top + 7, 2, 2, flash ? '#ffffff' : '#ff4d6d')
-  if (state === 'taunt') px(ctx, bx + 5, top + 10, 6, 1, '#ffffff')
   // coat
   px(ctx, bx + 1, top + 12, 14, 10, body)
   px(ctx, bx + 6, top + 12, 4, 10, dark)

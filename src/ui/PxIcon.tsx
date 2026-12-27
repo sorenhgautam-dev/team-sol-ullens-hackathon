@@ -26,13 +26,11 @@ export const ICONS = { coin, wallet, message, shield, lock, check, user, card, p
 export type IconName = keyof typeof ICONS
 
 /** 24-unit grid icons; size should be a multiple of 12 so the pixels stay whole. */
-export function PxIcon({ name, size = 24, className = '', label }: { name: IconName; size?: 12 | 24 | 36 | 48; className?: string; label?: string }) {
+export function PxIcon({ name, size = 24, className = '' }: { name: IconName; size?: 12 | 24 | 36 | 48; className?: string }) {
   const url = `url("${ICONS[name]}")`
   return (
     <span
-      role={label ? 'img' : undefined}
-      aria-label={label}
-      aria-hidden={label ? undefined : true}
+      aria-hidden
       className={`inline-block shrink-0 bg-current align-middle ${className}`}
       style={{ width: size, height: size, WebkitMaskImage: url, maskImage: url, WebkitMaskSize: '100% 100%', maskSize: '100% 100%', imageRendering: 'pixelated' }}
     />

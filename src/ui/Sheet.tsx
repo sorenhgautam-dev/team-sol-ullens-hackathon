@@ -7,14 +7,14 @@ interface SheetProps {
   onClose?: () => void
   title?: string
   children: ReactNode
-  /** full: covers the whole phone; tall: 85%; auto: content height. */
-  height?: 'full' | 'tall' | 'auto'
+  /** full: covers the whole phone; auto: as tall as its content, up to 88%. */
+  height?: 'full' | 'auto'
   hideClose?: boolean
 }
 
-/** Bottom sheet for the scam encounters, real messages and the Scam Checker. */
-export function Sheet({ open, onClose, title, children, height = 'tall', hideClose }: SheetProps) {
-  const h = height === 'full' ? 'h-full rounded-none' : height === 'tall' ? 'max-h-[88%]' : 'max-h-[88%]'
+/** Bottom sheet for the encounters, real messages, the budget helper and the Scam Checker. */
+export function Sheet({ open, onClose, title, children, height = 'auto', hideClose }: SheetProps) {
+  const h = height === 'full' ? 'h-full rounded-none' : 'max-h-[88%]'
   return (
     <AnimatePresence>
       {open && (

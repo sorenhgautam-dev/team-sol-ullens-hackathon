@@ -9,7 +9,6 @@ export type CharacterId = 'sita' | 'bikash' | 'aarav'
 export interface Character {
   id: CharacterId
   nameKey: string
-  emoji: string
   storyKey: string
   /** Job title, a badge for the portrait, how often they are paid, and the scams that often target people like them. */
   roleKey: string
@@ -27,7 +26,6 @@ export const CHARACTERS: Character[] = [
   {
     id: 'sita',
     nameKey: 'profile.sita',
-    emoji: '👩🏽',
     storyKey: 'char.sita.story',
     roleKey: 'char.sita.role',
     badgeKey: 'char.sita.badge',
@@ -39,7 +37,6 @@ export const CHARACTERS: Character[] = [
   {
     id: 'bikash',
     nameKey: 'profile.bikash',
-    emoji: '🧑🏽',
     storyKey: 'char.bikash.story',
     roleKey: 'char.bikash.role',
     badgeKey: 'char.bikash.badge',
@@ -51,7 +48,6 @@ export const CHARACTERS: Character[] = [
   {
     id: 'aarav',
     nameKey: 'profile.aarav',
-    emoji: '👨🏽',
     storyKey: 'char.aarav.story',
     roleKey: 'char.aarav.role',
     badgeKey: 'char.aarav.badge',
