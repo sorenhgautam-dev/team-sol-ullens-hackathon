@@ -5,7 +5,7 @@ import { digitsFor } from '@/i18n/currency'
 interface Props {
   /** In the player's currency (Scam Town's amounts are local, never converted). */
   amount: number
-  /** 'safe' green, 'warn' amber (some of this payday lost), 'danger' red (just lost money). */
+  /** 'safe' green, 'warn' amber (close to what is due), 'danger' red (short, or just lost money). */
   state: 'safe' | 'warn' | 'danger'
   size?: 'lg' | 'md' | 'sm'
   className?: string

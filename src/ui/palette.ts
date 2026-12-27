@@ -1,7 +1,6 @@
 /**
- * The one game palette. CSS variables, canvas art and the recoloured vendor
- * assets (scripts/unify-assets.py) all draw from this list, so every pixel on
- * screen belongs to the same set of colours. Keep in sync with the script.
+ * The game's palette. Canvas art uses it, scripts/unify-assets.py reads it from this file
+ * to recolour the vendor art, and the CSS variables in index.css repeat its main colours.
  */
 export const PALETTE = {
   ink: '#2b1d10',
