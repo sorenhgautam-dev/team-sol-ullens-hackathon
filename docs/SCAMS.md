@@ -57,7 +57,7 @@ The pharmacy, bakery and school on Main Street are always open and ask one small
 
 ## Score
 
-- 20 points for saying no to a scam, checking it first, or accepting a real one. 10 for turning a real one down. 0 for falling for a scam. The total is scaled to 100.
+- 20 points for saying no to a scam, accepting a real one, or checking first either way. 10 for turning a real one down. 0 for falling for a scam. The total is scaled to 100.
 - 80 and up is "Scam-proof", 50 to 79 "Getting wiser", below 50 "Easy target".
 - Only your first answer counts. "Try again" is practice and never changes your money.
 - The countdown starts at 18 to 25 seconds and gets shorter each payday, down to 60%. Nothing happens when it reaches zero: the deadline is fake.
