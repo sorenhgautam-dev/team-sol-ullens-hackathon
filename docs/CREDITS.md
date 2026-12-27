@@ -48,7 +48,7 @@ All bundled through @fontsource, so nothing is loaded from the internet.
 | canvas-confetti | ISC | Confetti for a "Scam-proof" score |
 | Workbox (through vite-plugin-pwa) | MIT | Playing offline |
 
-Used to build and test, not shipped: Vite, @vitejs/plugin-react, vite-plugin-pwa, Vitest, Tailwind CSS, PostCSS, Autoprefixer and the @types packages (all MIT), and TypeScript (Apache-2.0). Versions are in `package.json`.
+Used to build and test: Vite, @vitejs/plugin-react, vite-plugin-pwa, Vitest, Tailwind CSS, PostCSS, Autoprefixer and the @types packages (all MIT), and TypeScript (Apache-2.0). Versions are in `package.json`.
 
 ## Running the art scripts again
 
