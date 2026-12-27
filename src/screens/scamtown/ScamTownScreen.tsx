@@ -526,7 +526,7 @@ function render(
     ctx.fillRect(tx - 2, ty, 5, 1)
   }
 
-  // Main Street's buildings are just for show: a name over the door, no way in.
+  // Main Street: a name over every door, though only the pharmacy, bakery and school open.
   for (const [key, spot] of Object.entries(DISTRICT_SIGNS)) {
     const sy = spot.y - camY
     if (sy < -20 || sy > vh + 60) continue

@@ -33,7 +33,7 @@ objects = [[-1] * COLS for _ in range(ROWS)]
 blocked = [[False] * COLS for _ in range(ROWS)]
 trees = []  # (kind, variant, x centre, y bottom) in district pixels
 doors = {}
-signs = {}  # buildings just for show: a name sign, no way in
+signs = {}  # Main Street's buildings: where each name sign goes
 
 
 def road(c0, r0, c1, r1):
@@ -101,7 +101,7 @@ for x, y in [(14, 44), (14, 122), (14, 200), (14, 270), (290, 44), (290, 122), (
 for x, y in [(88, 172), (200, 172)]:
     tree(x, y, 'bush')
 
-# Main Street, south of the loop: a road down from the loop, two streets and buildings just for show.
+# Main Street, south of the loop: a road down from the loop, two streets and six buildings.
 road(8, 18, 9, 24)
 road(1, 24, 17, 24)
 road(1, 24, 1, 30)
@@ -287,7 +287,7 @@ def main():
         f'export const DISTRICT_TOP = {TOP}\nexport const DISTRICT_COLS = {COLS}\nexport const DISTRICT_ROWS = {ROWS}\nexport const TILE = {T}\n'
         f'export const DISTRICT_BLOCKED: readonly string[] = [\n{blk_s},\n]\n'
         f'/** Where to stand to go in (the tile in front of each door). */\nexport const DISTRICT_DOORS = {{\n{doors_s},\n}} as const\n'
-        f'/** Buildings just for show on Main Street: the spot in front of each, where its name sign goes. */\nexport const DISTRICT_SIGNS = {{\n{signs_s},\n}} as const\n'
+        f'/** The buildings on Main Street: the spot in front of each door, where its name sign goes. */\nexport const DISTRICT_SIGNS = {{\n{signs_s},\n}} as const\n'
     )
     art = paint()
     print('wrote', OUT.relative_to(ROOT), 'and', ART.relative_to(ROOT))

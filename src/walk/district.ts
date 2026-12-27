@@ -52,7 +52,7 @@ export const DISTRICT_DOORS = {
   shop: { x: 104, y: 769 },
   cafe: { x: 200, y: 769 },
 } as const
-/** Buildings just for show on Main Street: the spot in front of each, where its name sign goes. */
+/** The buildings on Main Street: the spot in front of each door, where its name sign goes. */
 export const DISTRICT_SIGNS = {
   bakery: { x: 40, y: 929 },
   clinic: { x: 104, y: 929 },
