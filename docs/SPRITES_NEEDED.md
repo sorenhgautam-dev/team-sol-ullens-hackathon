@@ -1,6 +1,6 @@
 # Sprites needed (placeholders currently in use)
 
-The art below is drawn in code as placeholders. Team sprites can replace any of it: PNG sheets with frames laid out horizontally, drawn at the pixel size below (the game scales by whole numbers with `image-rendering: pixelated`), transparent background, soft dark-brown outline, the shared palette in `src/ui/palette.ts`. No weapons or prohibited items (see CLAUDE.md, code of conduct).
+The art below is drawn in code as placeholders. Team sprites can replace any of it: PNG sheets with frames laid out horizontally, drawn at the pixel size below (the game scales by whole numbers with `image-rendering: pixelated`), transparent background, soft dark-brown outline, the shared palette in `src/ui/palette.ts`. No weapons or other items the school's code of conduct prohibits.
 
 | Placeholder | Where it is drawn now | Size per frame | Frames | Used in |
 |---|---|---|---|---|
